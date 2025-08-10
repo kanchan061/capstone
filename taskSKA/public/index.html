@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>taskSKA — Organise work. Align teams. Deliver faster.</title>
+  <meta name="description" content="taskSKA is a modern task management platform with MFA, role-based access, taskmaster connections, and workload insights." />
+  <style>
+    :root { --primary:#4361ee; --accent:#3a0ca3; --bg:#f5f7fa; --ink:#1b2430; --muted:#596273; --card:#ffffff; --ring:rgba(67,97,238,.25); --radius:16px; --shadow:0 10px 30px rgba(0,0,0,.08); }
+    *{box-sizing:border-box} html,body{height:100%}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen,Ubuntu,Cantarell,"Open Sans","Helvetica Neue",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45}
+    a{color:inherit;text-decoration:none} img{max-width:100%;display:block} .container{width:min(1120px,92vw);margin-inline:auto}
+    .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.75);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid rgba(0,0,0,.05)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 8px}
+    .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.3px}
+    .brand-mark{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;color:#fff;box-shadow:0 4px 10px rgba(67,97,238,.35);background:linear-gradient(135deg,var(--primary),var(--accent))}
+    .brand-text{font-size:1.1rem}.brand-text strong{color:var(--primary)}
+    .nav-actions{display:flex;align-items:center;gap:10px}
+    .btn{appearance:none;border:0;cursor:pointer;border-radius:12px;padding:10px 16px;font-weight:600;font-size:.95rem}
+    .btn:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+    .btn-ghost{background:transparent;color:var(--ink)}
+    .btn-primary{color:#fff;background:linear-gradient(135deg,var(--primary),var(--accent));box-shadow:0 8px 18px rgba(67,97,238,.25)}
+    .hero{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(1000px 600px at 80% -10%, rgba(67,97,238,.25), transparent), radial-gradient(800px 500px at 0% -20%, rgba(58,12,163,.22), transparent)}
+    .hero-inner{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding:56px 0}
+    .hero h1{font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin:0 0 14px}
+    .hero p{color:var(--muted);font-size:1.05rem;margin:0 0 22px}
+    .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;font-size:.85rem;background:#fff;box-shadow:var(--shadow);color:var(--muted);margin-bottom:12px}
+    .hero-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;border:1px solid rgba(0,0,0,.06)}
+    .hero-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .hero-kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .col{background:var(--bg);border:1px dashed rgba(0,0,0,.08);padding:10px;border-radius:10px}
+    .task{background:#fff;border:1px solid rgba(0,0,0,.06);border-left:4px solid var(--primary);border-radius:8px;padding:10px;font-size:.9rem;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+    .task small{color:var(--muted);display:block}
+    .section{padding:72px 0}
+    .section h2{text-align:center;font-size:clamp(1.5rem,3vw,2.2rem);margin:0 0 14px}
+    .section p.lead{text-align:center;color:var(--muted);margin:0 auto 30px;max-width:720px}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .feature{background:#fff;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,.06)}
+    .feature h3{margin:8px 0 6px;font-size:1.05rem}
+    .feature p{margin:0;color:var(--muted);font-size:.95rem}
+    .icon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--primary),var(--accent));box-shadow:0 6px 14px rgba(67,97,238,.25)}
+    .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+    .metric{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:12px;padding:16px;text-align:center;box-shadow:var(--shadow)}
+    .metric b{font-size:1.2rem}.metric span{display:block;color:var(--muted);font-size:.9rem}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+    .step{background:#fff;border-radius:14px;padding:18px;border:1px solid rgba(0,0,0,.06);box-shadow:var(--shadow)}
+    .step .num{width:28px;height:28px;border-radius:999px;background:var(--bg);color:var(--primary);display:grid;place-items:center;font-weight:700;margin-bottom:10px;border:1px solid rgba(67,97,238,.25)}
+    .cta{background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:22px;color:#fff;padding:28px;display:grid;grid-template-columns:1.5fr auto;align-items:center;gap:20px}
+    footer{padding:32px 0;color:var(--muted)}
+    @media (max-width:992px){.hero-inner{grid-template-columns:1fr}.features{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.strip{grid-template-columns:1fr 1fr}}
+    @media (max-width:640px){.features{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <a href="#main" class="sr-only">Skip to content</a>
+
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="/" class="brand" aria-label="taskSKA home">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <span class="brand-text">task<strong>SKA</strong></span>
+      </a>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="#features">Features</a>
+        <a class="btn btn-ghost" href="#how">How it works</a>
+        <a class="btn btn-ghost" href="#pricing">Pricing</a>
+        <a class="btn btn-ghost" href="#faq">FAQ</a>
+        <a class="btn" style="background:#fff;border:1px solid rgba(0,0,0,.08)" href="/login.html">Sign in</a>
+        <a class="btn btn-primary" href="/signup.html">Get started</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="main">
+    <div class="container hero-inner">
+      <div>
+        <div class="pill">✨ New: MFA + Taskmaster connections</div>
+        <h1>Organise work. Align teams. <span style="background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent">Deliver faster</span>.</h1>
+        <p>taskSKA is a focused task management platform for teams that need robust access control, clean workflows, and visibility into capacity — without the bloat.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="/signup.html">Create your workspace</a>
+          <a class="btn" style="background:#fff;border:1px solid rgba(0,0,0,.08)" href="/login.html">I already have an account</a>
+        </div>
+        <div class="strip">
+          <div class="metric"><b>2×</b><span>Faster onboarding</span></div>
+          <div class="metric"><b>99.99%</b><span>Uptime target</span></div>
+          <div class="metric"><b>MFA</b><span>Built-in security</span></div>
+          <div class="metric"><b>GDPR</b><span>Privacy aligned</span></div>
+        </div>
+      </div>
+
+      <div class="hero-card" aria-hidden="true">
+        <div class="hero-card-header">
+          <strong style="color:var(--primary)">My Board</strong>
+          <span style="color:var(--muted)">Today</span>
+        </div>
+        <div class="hero-kanban">
+          <div class="col">
+            <div class="task"><b>Design System Update</b><small>🟢 On track • Sarah • Today</small></div>
+            <div class="task"><b>User Testing</b><small>🟡 Needs review • You • Jul 8</small></div>
+          </div>
+          <div class="col">
+            <div class="task" style="border-left-color:#ff9800"><b>API Integration</b><small>Alex • 45% • Jul 9</small></div>
+            <div class="task" style="border-left-color:#f44336"><b>Dashboard Redesign</b><small>🔴 Blocked • Mark • Jul 10</small></div>
+          </div>
+          <div class="col">
+            <div class="task"><b>Invite Taskmasters</b><small>🤝 Connections • Pending 2</small></div>
+            <div class="task"><b>Workload Review</b><small>📈 Team capacity • Weekly</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- (Sections omitted for brevity; keep from your mockup if desired) -->
+
+  <footer>
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap">
+      <div class="brand"><span class="brand-mark">✓</span><span class="brand-text">task<strong>SKA</strong></span></div>
+      <div style="display:flex; gap:14px; flex-wrap:wrap">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="login.html">Sign in</a>
+      </div>
+      <small>© <span id="y"></span> taskSKA. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

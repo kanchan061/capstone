@@ -1,0 +1,10 @@
+Hi {{name}},
+
+Thanks for signing up for taskSKA. Please verify your email by opening this link:
+
+{{link}}
+
+This link expires in {{hours}} hours.
+
+If you didn't request this, you can ignore this email.
+
